@@ -1,19 +1,29 @@
-# Netlify preusmerenja. Fajl ide u KOREN repoa, bez ekstenzije.
-#
-# VAZNO: pre objave uporediti sa STARIM sajtom. Svaki URL koji je postojao
-# na starom maisondental.rs, a nema ga u novom sajtu, mora ovde da dobije
-# 301 — inace se gubi pozicija koju je ta strana vec imala u Google-u.
-#
-# Spisak starih URL-ova: Google Search Console -> Indeksiranje -> Strane,
-# ili `site:maisondental.rs` u pretrazi.
-#
-# Format:  /stara-putanja   /nova-putanja   301
+# Netlify preusmerenja za maisondental.rs
+# Stare adrese sa sajta pre redizajna (22.11.2026) -> nove strane, 301.
+# Fajl ide u koren repoa, bez ekstenzije (zamenjuje postojeći _redirects sa primerima).
 
-# --- primeri, obrisati i zameniti stvarnim ---
-# /usluge                 /usluge/stomatologija.html   301
-# /invisalign             /usluge/invisalign.html      301
-# /o-nama/                /o-nama.html                 301
-# /kontakt/               /kontakt.html                301
+# O nama
+/o_nama              /o-nama.html                 301
+/o_nama.html         /o-nama.html                 301
 
-# Bez www (ako DNS vodi i www varijantu)
-# http://www.maisondental.rs/*   https://maisondental.rs/:splat   301!
+# Stara strana sa sve tri usluge -> stomatologija (prva usluga na toj strani)
+/minimal             /usluge/stomatologija.html   301
+/minimal.html        /usluge/stomatologija.html   301
+
+# Galerija osmeha (pre/posle)
+/before              /galerija.html               301
+/before.html         /galerija.html               301
+
+# Zahvalnica posle stare kontakt forme
+/thanks              /kontakt.html                301
+/thanks.html         /kontakt.html                301
+
+# Stari PDF cenovnici (sa i bez 2026 u imenu)
+/pdf/*               /cenovnik.html               301
+
+# Kratko živele adrese iz 2024 (jeftino osiguranje)
+/invisalign          /usluge/invisalign.html      301
+/invisalign.html     /usluge/invisalign.html      301
+/anti_ageing         /usluge/anti-ageing.html     301
+/anti_ageing.html    /usluge/anti-ageing.html     301
+/html/*              /                            301
